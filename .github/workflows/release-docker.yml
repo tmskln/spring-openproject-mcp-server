@@ -16,7 +16,7 @@ jobs:
   build-and-push:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
 
     env:
       IMAGE_NAME: docker.io/tmskln/spring-openproject-mcp-server
@@ -103,3 +103,21 @@ jobs:
             --platform linux/amd64,linux/arm64 \
             --push \
             .
+
+      - name: Prepare release JAR
+        shell: bash
+        run: |
+          shopt -s nullglob
+          jars=(target/spring-openproject-mcp-server*.jar)
+          if [ "${#jars[@]}" -ne 1 ]; then
+            echo "Expected exactly one application JAR, found ${#jars[@]}" >&2
+            exit 1
+          fi
+          cp -- "${jars[0]}" target/app.jar
+
+      - name: Publish JAR to GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag }}
+          files: target/app.jar
+          fail_on_unmatched_files: true

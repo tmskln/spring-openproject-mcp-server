@@ -30,8 +30,7 @@ Tested against OpenProject 14,15,16.6,17.7
 
 Find the latest image at [Docker Hub](https://hub.docker.com/r/tmskln/spring-openproject-mcp-server)
 
-
-### build
+### Build container
 ```bash
 # convert java SBOM to optimized OCI format
 docker run --rm \
@@ -53,11 +52,39 @@ PKG_VERSION="dev" && docker build \
  . 
  ```
 
-### run
+## Run
+
+Choose one of the following ways to start the server.
+
+### A) using Docker
+
+Run the published image:
+
 ```bash
-docker run -d -p 0.0.0.0:8080:8080 -e OPENPROJECT_URL=https://${yourOpenProjectUrl} --tmpfs /tmp spring-openproject-mcp-server:dev
+docker run -d \
+  -p 0.0.0.0:8080:8080 \
+  -e OPENPROJECT_URL=https://${yourOpenProjectUrl} \
+  --tmpfs /tmp \
+  docker.io/tmskln/spring-openproject-mcp-server:latest
 ```
-```json file=mcp.json
+
+### B) or run locally using Java VM
+
+Prerequisites:
+
+- Java 25 or newer
+
+Download `app.jar` from the [GitHub releases](https://github.com/tmskln/spring-openproject-mcp-server/releases).
+
+```bash
+OPENPROJECT_URL=https://${yourOpenProjectUrl} java -Dspring.profiles.active=prod -jar app.jar
+```
+
+The JVM option starts the server on `http://127.0.0.1:8080`.
+
+### Configure the MCP client
+
+```json file=mcp.json e.g. in LLMStudio
 {
   "mcpServers": {
     "openproject-mcp": {
