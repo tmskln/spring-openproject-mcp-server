@@ -7,7 +7,7 @@ Find detailed information in the [OpenWiki documentation](https://tmskln.github.
 
 
 ## Open project compatibility
-Tested against OpenProject 14,15,16.6,17.7
+Tested against OpenProject 14,15,16.6,17.9
 
 
 ## Get started (using LM Studio)
