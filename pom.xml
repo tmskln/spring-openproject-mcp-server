@@ -6,7 +6,7 @@
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.1.1</version>
+    <version>4.2.1</version>
     <relativePath/> <!-- lookup parent from repository -->
   </parent>
   <groupId>de.tklein.tklab</groupId>
@@ -36,24 +36,18 @@
   </scm>
   <properties>
     <java.version>25</java.version>
-    <spring-ai.version>2.0.1</spring-ai.version>
+    <spring-ai.version>2.1.1</spring-ai.version>
     <mapstruct.version>1.6.3</mapstruct.version>
     <jakarta.annotation-api.version>3.0.0</jakarta.annotation-api.version>
     <commons-beanutils.version>1.11.0</commons-beanutils.version>
     <commons-codec.version>1.23.0</commons-codec.version>
-    <commons-lang3.version>3.21.0</commons-lang3.version>
+    <commons-lang3.version>3.22.0</commons-lang3.version>
     <caffeine.version>3.3.1</caffeine.version>
     <arcmutate-base.version>1.7.3</arcmutate-base.version>
     <pitest-junit5-plugin.version>1.2.3</pitest-junit5-plugin.version>
-    <!-- temporary increasing tomcat version from 11.0.24 to 11.0.25 (CVE-2026-65905, CVE-2026-68525, CVE-2026-65182, CVE-2026-86350, CVE-2026-77762,...) -->
-    <!-- remove <tomcat.version> when spring-boot-starter-parent or spring-boot-starter-tomcat-runtime > 4.1.1 exists -->
-    <tomcat.version>11.0.26</tomcat.version>
-    <!-- temporary increasing tomcat version from 2.3.34 to 2.3.35 (CVE-2026-84939) -->
-    <!-- remove <freemarker.version> when spring-boot-starter-parent or spring-boot-starter-freemarker > 4.1.1 exists -->
-    <freemarker.version>2.3.35</freemarker.version>
-    <!-- temporary increasing tomcat version from 3.1.5 to 3.1.7 (CVE-2026-68497, CVE-2026-91777, CVE-2026-91776, CVE-2026-89407, CVE-2026-89425, CVE-2026-19032, CVE-2026-83557) -->
-    <!-- remove <jackson-bom.version> when spring-boot-starter-parent or spring-boot-web > 4.1.1 exists -->
-    <jackson-bom.version>3.1.7</jackson-bom.version>
+    <!-- remove override <jackson-bom.version> when spring-boot-starter-parent or spring-boot-web >4.2.1 exists -->
+    <jackson-bom.version>3.1.10</jackson-bom.version>
+    <!-- argLine intentionally left empty -->
     <argLine></argLine>
   </properties>
   <dependencies>
